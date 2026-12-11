@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>ECLIPSE OSINT — бесплатный каталог инструментов</title>
+<meta name="description" content="Бесплатный каталог OSINT-инструментов: поиск, категории, фильтры и избранное.">
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#26344b;--text:#e8eef8;--muted:#91a1b9;--accent:#8b7cff;--cyan:#5eead4;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#262050 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid #ffffff12;background:#090d18d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:grid;place-items:center;box-shadow:0 5px 25px #7466ff55}
+.logo svg{width:20px}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}
+.hero{padding:62px 0 30px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 17px;max-width:760px}
+h1 span{background:linear-gradient(90deg,#a99dff,#5eead4);color:transparent;background-clip:text}
+.sub{color:var(--muted);font-size:17px;max-width:670px;margin:0 0 28px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stat strong{font-size:22px;display:block}.stat small{color:var(--muted)}
+.searchbox{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:8px 14px;max-width:760px;box-shadow:0 15px 45px #0003}
+.searchbox input{width:100%;background:none;border:0;outline:0;color:white;font:inherit;padding:9px 0}.searchbox kbd{white-space:nowrap;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:6px;font-size:11px}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:24px;padding:26px 0 65px}
+.sidebar{align-self:start;position:sticky;top:92px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.side-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:4px 8px 12px}
+.cat{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;color:#b9c5d8;padding:10px 9px;border-radius:9px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.cat:hover,.cat.active{background:#29254a;color:white}.count{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chip{border:1px solid var(--line);background:#111827;color:#b9c5d8;padding:7px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:12px}.chip.active{background:#29254a;border-color:#7164e8;color:white}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.results-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#141e30,#101725);border:1px solid var(--line);border-radius:15px;padding:16px;transition:.18s;min-height:174px;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-2px);border-color:#655ad1;box-shadow:0 12px 30px #0003}
+.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.toolname{font-size:16px;font-weight:750}.toolcat{font-size:11px;color:var(--cyan);margin-top:3px}
+.fav{background:#ffffff08;border:1px solid var(--line);color:#9eabc0;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:17px}.fav.on{color:#fbbf24;border-color:#8b6a2b}
+.desc{color:#a7b5ca;font-size:12px;margin:12px 0 15px;flex:1}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:10px;color:#c4cce0;background:#ffffff0b;border:1px solid #ffffff12;padding:3px 7px;border-radius:99px}
+.visit{font-size:12px;font-weight:700;color:#c2baff}.visit:hover{color:white}
+.empty{grid-column:1/-1;border:1px dashed var(--line);padding:35px;text-align:center;border-radius:14px;color:var(--muted)}
+.notice{margin-top:24px;border:1px solid #3b4760;background:#101827;border-radius:13px;padding:16px;color:#aab8cd;font-size:12px}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.categories{display:grid;grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:43px}.stats{gap:18px}.wrap{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 4 5 20M7 4h12v12M5 8V4h4"/></svg></span>ECLIPSE <span style="color:#9c91ff">OSINT</span></a>
+ <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#ethics">Этика</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow">OPEN SOURCE INTELLIGENCE · FREE DIRECTORY</div>
+ <h1>Найди нужный инструмент.<br><span>Исследуй открытые данные.</span></h1>
+ <p class="sub">Подборка бесплатных OSINT-сервисов и инструментов для журналистики, цифровой грамотности, проверки информации и кибербезопасности.</p>
+ <div class="searchbox"><span style="color:#9c91ff">⌕</span><input id="search" placeholder="Поиск по названию, описанию или категории…" autocomplete="off"><kbd>⌘ K</kbd></div>
+ <div class="stats" style="margin-top:23px">
+  <div class="stat"><strong id="total">0</strong><small>инструментов</small></div>
+  <div class="stat"><strong id="freecount">0</strong><small>бесплатных / open source</small></div>
+  <div class="stat"><strong>0 ₽</strong><small>доступ к каталогу</small></div>
+ </div>
+</section>
+<section class="layout" id="catalog">
+ <aside class="sidebar"><div class="side-title">Категории</div><div class="categories" id="categories"></div>
+ <div style="border-top:1px solid var(--line);margin:14px 0"></div><div class="side-title">Мои списки</div>
+ <button class="cat" id="favoritesBtn">★ Избранное <span class="count" id="favcount">0</span></button>
+ <button class="cat" id="allBtn">↺ Сбросить фильтры</button></aside>
+ <section>
+  <div class="filters" id="filters">
+   <button class="chip active" data-filter="all">Все</button>
+   <button class="chip" data-filter="free">Бесплатные</button>
+   <button class="chip" data-filter="opensource">Open source</button>
+   <button class="chip" data-filter="web">В браузере</button>
+  </div>
+  <div class="results-head"><h2 id="heading">Каталог инструментов</h2><span class="muted" id="resultcount"></span></div>
+  <div class="grid" id="cards"></div>
+  <div class="notice" id="about"><b style="color:#e7edfa">О каталоге.</b> Eclipse OSINT — независимая бесплатная подборка ссылок. Сервисы принадлежат их авторам; условия, доступность и бесплатные лимиты могут меняться. Проверяй правила каждого ресурса перед использованием.</div>
+  <div class="notice" id="ethics"><b style="color:#e7edfa">Ответственное использование.</b> Используй открытые данные законно и с уважением к приватности. Не применяй инструменты для преследования, доксинга, взлома аккаунтов или получения доступа к чужим закрытым данным. Проверяй выводы по первоисточникам — совпадение не доказывает личность или связь.</div>
+ </section>
+</section>
+</main>
+<footer><div class="wrap">ECLIPSE OSINT · Бесплатный каталог · Owner: слёзы · Сделано для ответственных исследований открытых источников.</div></footer>
+<script>
+const tools = [
+["Google","Поисковые системы","Универсальный поиск по открытым веб-страницам и публичным источникам.","https://www.google.com/","Бесплатно","В браузере"],
+["DuckDuckGo","Поисковые системы","Альтернативный поисковик с акцентом на приватность.","https://duckduckgo.com/","Бесплатно","В браузере"],
+["Brave Search","Поисковые системы","Независимый поисковый индекс и веб-поиск.","https://search.brave.com/","Бесплатно","В браузере"],
+["Wayback Machine","Архивы и фактчекинг","Исторические снимки публичных веб-страниц.","https://web.archive.org/","Бесплатно","В браузере"],
+["Google Alerts","Мониторинг","Уведомления о новых публичных страницах по ключевым словам.","https://www.google.com/alerts","Бесплатно","В браузере"],
+["Sherlock","Никнеймы и соцсети","Open-source инструмент для проверки публичных профилей по никнейму.","https://github.com/sherlock-project/sherlock","Open source","CLI"],
+["Maigret","Никнеймы и соцсети","Поиск публичных страниц и профилей по имени пользователя.","https://github.com/soxoj/maigret","Open source","CLI"],
+["WhatsMyName","Никнеймы и соцсети","Проект и база для проверки присутствия никнейма на сайтах.","https://github.com/WebBreacher/WhatsMyName","Open source","Бесплатно"],
+["Namechk","Никнеймы и соцсети","Проверка доступности имени пользователя и домена.","https://namechk.com/","Бесплатно","В браузере"],
+["Have I Been Pwned","Безопасность аккаунтов","Проверка собственного email на наличие в известных утечках.","https://haveibeenpwned.com/","Бесплатно","В браузере"],
+["Email Header Analyzer","Email и заголовки","Инструменты анализа технических заголовков письма; не вводи конфиденциальные данные в неизвестные сайты.","https://mxtoolbox.com/EmailHeaders.aspx","Бесплатно","В браузере"],
+["crt.sh","Домены и DNS","Поиск публично выданных TLS-сертификатов для домена.","https://crt.sh/","Бесплатно","В браузере"],
+["DNSdumpster","Домены и DNS","Визуальный обзор публичной DNS-инфраструктуры домена.","https://dnsdumpster.com/","Бесплатно","В браузере"],
+["WHOIS","Домены и DNS","Просмотр общедоступных регистрационных данных домена.","https://lookup.icann.org/","Бесплатно","В браузере"],
+["urlscan.io","Домены и DNS","Проверка публично доступных веб-страниц и сетевых запросов; учитывай публичность отправленных URL.","https://urlscan.io/","Бесплатно","В браузере"],
+["VirusTotal","Кибербезопасность","Проверка файлов и URL на индикаторы угроз; загруженные образцы могут быть доступны партнёрам сервиса.","https://www.virustotal.com/","Бесплатно","В браузере"],
+["Google Lens","Фото и видео","Визуальный поиск по изображению и похожим публичным материалам.","https://lens.google.com/","Бесплатно","В браузере"],
+["TinEye","Фото и видео","Обратный поиск изображений и поиск более ранних публикаций.","https://tineye.com/","Бесплатно","В браузере"],
+["ExifTool","Метаданные","Open-source утилита для чтения метаданных собственных файлов и материалов с разрешением.","https://exiftool.org/","Open source","CLI"],
+["OpenStreetMap","Карты и геоданные","Открытая карта мира и географические данные.","https://www.openstreetmap.org/","Open source","В браузере"],
+["SunCalc","Карты и геоданные","Визуализация положения солнца по времени и координатам.","https://www.suncalc.org/","Бесплатно","В браузере"],
+["Google Earth","Карты и геоданные","Просмотр спутниковых снимков и географического контекста.","https://earth.google.com/","Бесплатно","В браузере"],
+["Bellingcat Toolkit","Обучение и справочники","Подборка инструментов для открытых расследований и верификации.","https://bellingcat.gitbook.io/toolkit","Бесплатно","В браузере"],
+["OSINT Framework","Обучение и справочники","Интерактивная карта категорий OSINT-инструментов.","https://osintframework.com/","Бесплатно","В браузере"],
+["Google Fact Check Explorer","Архивы и фактчекинг","Поиск опубликованных проверок фактов по темам и утверждениям.","https://toolbox.google.com/factcheck/explorer","Бесплатно","В браузере"],
+["GDELT","Данные и исследования","Открытая база данных глобальных новостей и событий.","https://www.gdeltproject.org/","Open source","В браузере"],
+["OpenAlex","Данные и исследования","Открытый каталог научных публикаций, авторов и организаций.","https://openalex.org/","Open source","В браузере"],
+["CyberChef","Код и анализ","Набор браузерных операций для декодирования и преобразования данных.","https://gchq.github.io/CyberChef/","Open source","В браузере"],
+["Gephi","Код и анализ","Open-source программа для визуализации сетей и графов.","https://gephi.org/","Open source","Приложение"],
+["Maltego","Графы связей","Платформа визуального анализа связей; бесплатный доступ ограничен условиями тарифа.","https://www.maltego.com/","Freemium","Приложение"],
+["Shodan","Домены и DNS","Поисковая система по публично индексируемым интернет-устройствам; используй только для разрешённых задач.","https://www.shodan.io/","Freemium","В браузере"]
+];
+const cats=[...new Set(tools.map(t=>t[1]))];
+let category="Все", filter="all", onlyFav=false, query="";
+let favs=JSON.parse(localStorage.getItem("eclipse-favs")||"[]");
+const $=s=>document.querySelector(s);
+function renderCats(){
+ const el=$("#categories"); el.innerHTML="";
+ ["Все",...cats].forEach(c=>{let b=document.createElement("button");b.className="cat"+(category===c&&!onlyFav?" active":"");b.innerHTML=`<span>${c}</span><span class="count">${c==="Все"?tools.length:tools.filter(t=>t[1]===c).length}</span>`;b.onclick=()=>{category=c;onlyFav=false;render()};el.append(b)});
+}
+function render(){
+ renderCats();$("#favcount").textContent=favs.length;
+ let list=tools.filter(t=>(category==="Все"||t[1]===category)&&(!onlyFav||favs.includes(t[0]))&&(`${t[0]} ${t[1]} ${t[2]}`.toLowerCase().includes(query)));
+ if(filter==="free")list=list.filter(t=>t[4]==="Бесплатно"||t[4]==="Open source");
+ if(filter==="opensource")list=list.filter(t=>t[4]==="Open source");
+ if(filter==="web")list=list.filter(t=>t[5]==="В браузере");
+ $("#heading").textContent=onlyFav?"Избранное":category==="Все"?"Каталог инструментов":category;
+ $("#resultcount").textContent=`Показано ${list.length} из ${tools.length}`;
+ $("#cards").innerHTML="";
+ if(!list.length){$("#cards").innerHTML='<div class="empty">Ничего не найдено. Попробуй изменить запрос или фильтры.</div>';return}
+ list.forEach(t=>{
+  const card=document.createElement("article");card.className="card";
+  const safe=t[3].replace(/"/g,"&quot;");
+  card.innerHTML=`<div class="cardtop"><div><div class="toolname">${t[0]}</div><div class="toolcat">${t[1]}</div></div><button class="fav ${favs.includes(t[0])?"on":""}" aria-label="Добавить в избранное" title="Избранное">${favs.includes(t[0])?"★":"☆"}</button></div><p class="desc">${t[2]}</p><div class="cardfoot"><div class="tags"><span class="tag">${t[4]}</span><span class="tag">${t[5]}</span></div><a class="visit" href="${safe}" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div>`;
+  card.querySelector(".fav").onclick=()=>{favs=favs.includes(t[0])?favs.filter(x=>x!==t[0]):[...favs,t[0]];localStorage.setItem("eclipse-favs",JSON.stringify(favs));render()};
+  $("#cards").append(card);
+ });
+}
+$("#search").addEventListener("input",e=>{query=e.target.value.toLowerCase();render()});
+$("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#favoritesBtn").onclick=()=>{onlyFav=true;category="Все";render()};
+$("#allBtn").onclick=()=>{onlyFav=false;category="Все";filter="all";query="";$("#search").value="";document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("active",i===0));render()};
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").focus()}});
+$("#total").textContent=tools.length;$("#freecount").textContent=tools.filter(t=>t[4]==="Бесплатно"||t[4]==="Open source").length;
+render();
+</script>
+</body></html>
