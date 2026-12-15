@@ -50,6 +50,7 @@ footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);fon
 #authStatus{min-height:20px;color:#a99dff;font-size:12px;margin-top:10px}
 
 .admin-panel{display:none;margin:24px auto 10px;padding:20px;background:#111827;border:1px solid #7164e8;border-radius:16px}
+.admin-debug{display:none;margin:16px auto;padding:14px;background:#251b12;border:1px solid #b7791f;border-radius:12px;color:#f8d9a0;font-size:13px;overflow-wrap:anywhere}
 .admin-panel h2{margin:0 0 8px}.admin-panel p{color:#91a1b9;font-size:13px}
 .admin-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .admin-users{display:grid;gap:9px}.admin-user{padding:12px;border:1px solid #26344b;border-radius:10px;background:#090d18;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -62,6 +63,7 @@ footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);fon
  <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#ethics">Этика</a></nav><button class="auth-btn" id="authOpen">Войти</button>
 </div></header>
 
+<div class="wrap admin-debug" id="adminDebug"></div>
 <section class="wrap admin-panel" id="adminPanel">
 <h2>Панель владельца</h2>
 <p>Управление аккаунтами Eclipse OSINT. Пароли пользователей недоступны для просмотра.</p>
@@ -189,15 +191,28 @@ render();
  const email = document.getElementById("authEmail");
  const password = document.getElementById("authPassword");
  const adminPanel = document.getElementById("adminPanel");
+ const adminDebug = document.getElementById("adminDebug");
  const adminStatus = document.getElementById("adminStatus");
  const adminUsers = document.getElementById("adminUsers");
  const say = message => status.textContent = message;
 
  async function refreshAdminAccess() {
    const {data:{session}} = await client.auth.getSession();
-   if (!session) { adminPanel.style.display = "none"; return; }
+   if (!session) { adminPanel.style.display = "none"; adminDebug.style.display = "none"; return; }
+   adminDebug.style.display = "block";
+   adminDebug.textContent = "Проверяю права аккаунта " + (session.user.email || "") + "...";
    const {data:roleData,error} = await client.from("user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
-   if (error || roleData?.role !== "owner") { adminPanel.style.display = "none"; return; }
+   if (error) {
+     adminPanel.style.display = "none";
+     adminDebug.textContent = "Не удалось проверить роль: " + error.message + " · UID аккаунта: " + session.user.id;
+     return;
+   }
+   if (roleData?.role !== "owner") {
+     adminPanel.style.display = "none";
+     adminDebug.textContent = "Этот аккаунт не распознан как владелец. Email: " + (session.user.email || "не указан") + " · Роль: " + (roleData?.role || "не найдена") + " · UID: " + session.user.id;
+     return;
+   }
+   adminDebug.style.display = "none";
    adminPanel.style.display = "block";
    await loadUsers();
  }
