@@ -41,13 +41,29 @@ h1 span{background:linear-gradient(90deg,#a99dff,#5eead4);color:transparent;back
 footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);font-size:12px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.categories{display:grid;grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:43px}.stats{gap:18px}.wrap{padding:0 15px}}
+
+.auth-btn{border:1px solid #7164e8;background:#29254a;color:#fff;border-radius:9px;padding:9px 13px;font:inherit;font-size:12px;cursor:pointer}
+.auth-modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}
+.auth-modal.open{display:flex}.auth-box{width:min(420px,100%);background:#111827;border:1px solid #394765;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009}
+.auth-box h2{margin:0 0 8px}.auth-box p{color:#91a1b9;font-size:13px}.auth-box input{width:100%;margin:7px 0;padding:12px;border:1px solid #394765;border-radius:9px;background:#090d18;color:white;font:inherit}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.auth-actions button{flex:1}.auth-close{background:transparent!important;border:1px solid #394765!important;color:#cbd5e1!important}
+#authStatus{min-height:20px;color:#a99dff;font-size:12px;margin-top:10px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 4 5 20M7 4h12v12M5 8V4h4"/></svg></span>ECLIPSE <span style="color:#9c91ff">OSINT</span></a>
- <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#ethics">Этика</a></nav>
+ <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#ethics">Этика</a></nav><button class="auth-btn" id="authOpen">Войти</button>
 </div></header>
+
+<div class="auth-modal" id="authModal"><div class="auth-box">
+<h2>Аккаунт Eclipse OSINT</h2><p>Войди или создай аккаунт по электронной почте.</p>
+<input id="authEmail" type="email" placeholder="Email" autocomplete="email">
+<input id="authPassword" type="password" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password">
+<div class="auth-actions"><button class="auth-btn" id="signInBtn">Войти</button><button class="auth-btn" id="signUpBtn">Регистрация</button></div>
+<div id="authStatus"></div><div class="auth-actions"><button class="auth-btn auth-close" id="closeAuth">Закрыть</button></div>
+</div></div>
+
 <main class="wrap">
 <section class="hero">
  <div class="eyebrow">OPEN SOURCE INTELLIGENCE · FREE DIRECTORY</div>
@@ -148,4 +164,46 @@ document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
 $("#total").textContent=tools.length;$("#freecount").textContent=tools.filter(t=>t[4]==="Бесплатно"||t[4]==="Open source").length;
 render();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL = "https://gxzbxovxhrcemjrevaxc.supabase.co";
+ const SUPABASE_KEY = "sb_publishable_Dxh2Cy26Zinj6UhZPQW5eA_NLtNJaSX";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ const modal = document.getElementById("authModal");
+ const status = document.getElementById("authStatus");
+ const open = document.getElementById("authOpen");
+ const email = document.getElementById("authEmail");
+ const password = document.getElementById("authPassword");
+ const say = message => status.textContent = message;
+ open.addEventListener("click", async () => {
+   const {data:{session}} = await client.auth.getSession();
+   if(session) {
+     const {error} = await client.auth.signOut();
+     say(error ? error.message : "Вы вышли из аккаунта.");
+     open.textContent = "Войти";
+   } else { modal.classList.add("open"); say(""); }
+ });
+ document.getElementById("closeAuth").addEventListener("click",()=>modal.classList.remove("open"));
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+ document.getElementById("signUpBtn").addEventListener("click",async()=>{
+   if(!email.value.trim()||password.value.length<6){say("Укажи email и пароль минимум из 6 символов.");return}
+   say("Создаём аккаунт...");
+   const {data,error}=await client.auth.signUp({email:email.value.trim(),password:password.value});
+   say(error ? error.message : (data.session ? "Аккаунт создан. Ты вошёл." : "Проверь почту и подтверди регистрацию."));
+   if(data.session){open.textContent="Выйти";modal.classList.remove("open")}
+ });
+ document.getElementById("signInBtn").addEventListener("click",async()=>{
+   if(!email.value.trim()||!password.value){say("Введи email и пароль.");return}
+   say("Входим...");
+   const {error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+   say(error ? error.message : "Успешный вход.");
+   if(!error){open.textContent="Выйти";modal.classList.remove("open")}
+ });
+ client.auth.getSession().then(({data})=>{if(data.session)open.textContent="Выйти"});
+ client.auth.onAuthStateChange((_event,session)=>{open.textContent=session?"Выйти":"Войти"});
+})();
+</script>
+
 </body></html>
