@@ -101,12 +101,12 @@ footer{border-color:#ffffff20}
 .graph-detail strong{display:block;color:#fff}.graph-detail small{color:#aaa}.graph-legend{display:flex;gap:14px;flex-wrap:wrap}
 .graph-legend span{display:inline-flex;align-items:center;gap:6px}.graph-dot{width:8px;height:8px;border-radius:50%;background:#eee;display:inline-block}
 @media(max-width:600px){#toolGraph{height:480px}.graph-detail{align-items:flex-start;flex-direction:column}}
-</style>
+.brand-title{position:relative;display:inline-block}.santa-hat{position:absolute;width:0;height:0;right:3px;top:-13px;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:19px solid #d92736;transform:rotate(22deg);filter:drop-shadow(0 1px 2px #000)}.santa-hat:before{content:"";position:absolute;width:19px;height:5px;background:#fff;border-radius:5px;left:-10px;top:15px}.santa-hat b{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;left:5px;top:-3px}</style>
 </head>
 <body>
 <canvas id="snowfall" aria-hidden="true"></canvas>
 <header><div class="wrap nav">
- <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 4 5 20M7 4h12v12M5 8V4h4"/></svg></span>ECLIPSE <span style="color:#9c91ff">OSINT</span></a>
+ <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 4 5 20M7 4h12v12M5 8V4h4"/></svg></span><span class="brand-title">ECLIPSE <span style="color:#9c91ff">OSINT</span><i class="santa-hat" aria-hidden="true"><b></b></i></span></a>
  <nav class="navlinks"><a href="#catalog">Каталог</a><a href="graph.html">Граф</a><a href="#about">О проекте</a><a href="#ethics">Этика</a></nav><button class="auth-btn" id="authOpen">Войти</button>
 </div></header>
 
