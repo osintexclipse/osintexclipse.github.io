@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>Граф инструментов — ECLIPSE OSINT</title><meta name="description" content="Интерактивный граф OSINT-инструментов Eclipse OSINT"><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5f5f5;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1180px;margin:auto;padding:0 22px}header{border-bottom:1px solid #ffffff20;background:#050505;position:sticky;top:0;z-index:3}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.13em;color:#fff;text-decoration:none}.brand-title{position:relative;display:inline-block}.santa-hat{position:absolute;z-index:2;width:24px;height:20px;right:-4px;top:-18px;background:linear-gradient(115deg,#a90f1c 0%,#ed2638 42%,#b70d20 78%,#850916 100%);border-radius:75% 12% 8% 8%;clip-path:polygon(0 100%,12% 61%,34% 27%,63% 5%,82% 0,100% 19%,82% 45%,70% 100%);transform:rotate(17deg);filter:drop-shadow(1px 2px 2px #000b)}.santa-hat:before{content:"";position:absolute;width:27px;height:7px;left:-1px;bottom:-1px;background:linear-gradient(180deg,#fff,#d8d8d8);border-radius:50% 45% 35% 35%;box-shadow:0 1px 2px #0008}.santa-hat b{position:absolute;width:9px;height:9px;right:-2px;top:-2px;background:radial-gradient(circle at 30% 25%,#fff,#e5e5e5 70%,#aaa);border-radius:50%;box-shadow:0 1px 3px #0009}.navlinks{display:flex;gap:20px}.navlinks a{color:#ccc;text-decoration:none;font-size:13px}.navlinks a:hover{color:#fff}.graph-section{padding:42px 0}.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.results-head h2{font-size:23px;margin:0}.muted{color:#aaa;font-size:12px}.graph-shell{border:1px solid #333;border-radius:18px;background:linear-gradient(145deg,#111,#080808);overflow:hidden}.graph-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px;border-bottom:1px solid #303030}.graph-search{flex:1;min-width:190px;background:#080808;border:1px solid #444;border-radius:10px;padding:10px 12px;color:#fff;font:inherit;outline:none}.graph-actions{display:flex;gap:7px}.graph-actions button,.graph-open{border:1px solid #555;background:#181818;color:#fff;border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit;font-size:12px;text-decoration:none}.graph-actions button:hover,.graph-open:hover{background:#333}#toolGraph{display:block;width:100%;height:min(68vh,700px);min-height:480px;cursor:grab;touch-action:none}#toolGraph:active{cursor:grabbing}.graph-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-top:1px solid #303030;color:#aaa;font-size:12px}.graph-detail{padding:14px 16px;border-top:1px solid #303030;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px}.graph-detail strong{display:block;color:#fff}.graph-detail small{color:#aaa}.graph-legend{display:flex;gap:14px;flex-wrap:wrap}.graph-legend span{display:inline-flex;align-items:center;gap:6px}.graph-dot{width:8px;height:8px;border-radius:50%;background:#eee;display:inline-block}footer{padding:22px 0;color:#888;border-top:1px solid #222;font-size:12px}@media(max-width:600px){#toolGraph{height:480px;min-height:420px}.graph-detail{align-items:flex-start;flex-direction:column}.wrap{padding:0 14px}.navlinks{gap:12px}}</style></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>Граф инструментов — ECLIPSE OSINT</title><meta name="description" content="Интерактивный граф OSINT-инструментов Eclipse OSINT"><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5f5f5;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1180px;margin:auto;padding:0 22px}header{border-bottom:1px solid #ffffff20;background:#050505;position:sticky;top:0;z-index:3}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.13em;color:#fff;text-decoration:none}.brand-title{position:relative;display:inline-block}.santa-hat{position:absolute;z-index:2;width:24px;height:20px;right:-4px;top:-18px;background:linear-gradient(115deg,#a90f1c 0%,#ed2638 42%,#b70d20 78%,#850916 100%);border-radius:75% 12% 8% 8%;clip-path:polygon(0 100%,12% 61%,34% 27%,63% 5%,82% 0,100% 19%,82% 45%,70% 100%);transform:rotate(17deg);filter:drop-shadow(1px 2px 2px #000b)}.santa-hat:before{content:"";position:absolute;width:27px;height:7px;left:-1px;bottom:-1px;background:linear-gradient(180deg,#fff,#d8d8d8);border-radius:50% 45% 35% 35%;box-shadow:0 1px 2px #0008}.santa-hat b{position:absolute;width:9px;height:9px;right:-2px;top:-2px;background:radial-gradient(circle at 30% 25%,#fff,#e5e5e5 70%,#aaa);border-radius:50%;box-shadow:0 1px 3px #0009}.navlinks{display:flex;gap:20px}.navlinks a{color:#ccc;text-decoration:none;font-size:13px}.navlinks a:hover{color:#fff}.graph-section{padding:42px 0}.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.results-head h2{font-size:23px;margin:0}.muted{color:#aaa;font-size:12px}.graph-shell{border:1px solid #333;border-radius:18px;background:linear-gradient(145deg,#111,#080808);overflow:hidden}.graph-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px;border-bottom:1px solid #303030}.graph-search{flex:1;min-width:190px;background:#080808;border:1px solid #444;border-radius:10px;padding:10px 12px;color:#fff;font:inherit;outline:none}.graph-actions{display:flex;gap:7px}.graph-actions button,.graph-open{border:1px solid #555;background:#181818;color:#fff;border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit;font-size:12px;text-decoration:none}.graph-actions button:hover,.graph-open:hover{background:#333}#toolGraph{background-image:radial-gradient(circle,rgba(255,255,255,.09) .8px,transparent 1px);background-size:24px 24px;display:block;width:100%;height:min(68vh,700px);min-height:480px;cursor:grab;touch-action:none}#toolGraph:active{cursor:grabbing}.graph-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-top:1px solid #303030;color:#aaa;font-size:12px}.graph-detail{padding:14px 16px;border-top:1px solid #303030;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px}.graph-detail strong{display:block;color:#fff}.graph-detail small{color:#aaa}.graph-legend{display:flex;gap:14px;flex-wrap:wrap}.graph-legend span{display:inline-flex;align-items:center;gap:6px}.graph-dot{width:8px;height:8px;border-radius:50%;background:#eee;display:inline-block}footer{padding:22px 0;color:#888;border-top:1px solid #222;font-size:12px}@media(max-width:600px){#toolGraph{height:480px;min-height:420px}.graph-detail{align-items:flex-start;flex-direction:column}.wrap{padding:0 14px}.navlinks{gap:12px}}</style></head>
 <body><header><div class="wrap nav"><a class="brand brand-title" href="index.html">ECLIPSE OSINT<i class="santa-hat" aria-hidden="true"><b></b></i></a><nav class="navlinks"><a href="index.html#catalog">Каталог</a><a href="graph.html">Граф</a><a href="index.html#about">О проекте</a></nav></div></header>
 <main class="wrap"><section class="graph-section" id="graph">
 <div class="results-head"><div><h2>Граф инструментов</h2><span class="muted">Исследуй связи между категориями и сервисами</span></div><span class="muted" id="graphStats">69 инструментов</span></div>
 <div class="graph-shell"><div class="graph-toolbar"><input class="graph-search" id="graphSearch" placeholder="Найти инструмент или категорию…"><div class="graph-actions"><button id="graphFit">По центру</button><button id="graphZoomOut">−</button><button id="graphZoomIn">+</button></div></div>
 <canvas id="toolGraph" aria-label="Интерактивный граф категорий и инструментов"></canvas>
-<div class="graph-detail"><div><strong id="graphSelected">Выбери узел на графе</strong><small id="graphDescription">Сначала выбери категорию вокруг ECLIPSE OSINT — на графе появятся сайты из неё. Перетаскивай узлы и приближай колесом мыши.</small></div><a class="graph-open" id="graphOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть инструмент ↗</a></div>
+<div class="graph-detail"><div><strong id="graphSelected">Выбери узел на графе</strong><small id="graphDescription">Все категории и инструменты показаны сразу, как в Obsidian. Перетаскивай узлы, приближай колесом мыши и ищи через строку выше.</small></div><a class="graph-open" id="graphOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть инструмент ↗</a></div>
 <div class="graph-bottom"><div class="graph-legend"><span><i class="graph-dot"></i> Инструмент</span><span><i class="graph-dot" style="width:11px;height:11px"></i> Категория</span><span><i class="graph-dot" style="width:15px;height:15px"></i> Eclipse OSINT</span></div><span>Выбери категорию, чтобы открыть её в каталоге</span></div></div></section><footer>ECLIPSE OSINT · <a href="index.html" style="color:#ddd">Вернуться в каталог</a></footer></main>
 <script>const tools = [
 ["Google","Поисковые системы","Универсальный поиск по открытым веб-страницам и публичным источникам.","https://www.google.com/","Бесплатно","В браузере"],
@@ -185,32 +185,67 @@
  const ctx=canvas.getContext("2d"),search=document.getElementById("graphSearch");
  const selected=document.getElementById("graphSelected"),description=document.getElementById("graphDescription"),open=document.getElementById("graphOpen");
  const graphCats=[...new Set(tools.map(t=>t[1]))],nodes=[],edges=[];
- let width=0,height=0,dpr=1,scale=1,offset={x:0,y:0},drag=null,hover=null,active=null,query="",expandedCategory=null;
- const root={id:"root",type:"root",label:"ECLIPSE OSINT",x:0,y:0,r:23};nodes.push(root);
+ let width=0,height=0,dpr=1,scale=1,offset={x:0,y:0},drag=null,hover=null,active=null,query="";
+ const root={id:"root",type:"root",label:"ECLIPSE OSINT",x:0,y:0,r:17};nodes.push(root);
  graphCats.forEach((name,i)=>{
-  const angle=(Math.PI*2*i/graphCats.length)-Math.PI/2,cat={id:"cat:"+name,type:"category",label:name,x:Math.cos(angle)*205,y:Math.sin(angle)*205,r:13,toolCount:tools.filter(t=>t[1]===name).length};
+  const angle=(Math.PI*2*i/graphCats.length)-Math.PI/2;
+  const cat={id:"cat:"+name,type:"category",label:name,x:Math.cos(angle)*360,y:Math.sin(angle)*360,r:9,toolCount:tools.filter(t=>t[1]===name).length};
   nodes.push(cat);edges.push({a:root,b:cat});
-  const entries=tools.filter(t=>t[1]===name);
-  entries.forEach((tool,j)=>{const ring=Math.floor(j/8),slot=j%8,count=Math.min(8,entries.length-ring*8),a=2*Math.PI*slot/count+ring*.45,rr=72+ring*34,node={id:"tool:"+tool[0],type:"tool",label:tool[0],tool:tool,x:cat.x+Math.cos(a)*rr,y:cat.y+Math.sin(a)*rr,r:6};nodes.push(node);edges.push({a:cat,b:node})});
+  const entries=tools.filter(t=>t[1]===name),golden=2.399963229728653;
+  entries.forEach((tool,j)=>{
+   const a=j*golden+i*.71,rr=48+Math.sqrt(j)*19;
+   const node={id:"tool:"+tool[0],type:"tool",label:tool[0],tool:tool,x:cat.x+Math.cos(a)*rr,y:cat.y+Math.sin(a)*rr,r:4.2};
+   nodes.push(node);edges.push({a:cat,b:node});
+  });
  });
- document.getElementById("graphStats").textContent=tools.length+" инструментов · "+graphCats.length+" категорий · обновлённый каталог";
- function resize(){const rect=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
- function visible(n){if(n.type==="root")return true;if(n.type==="category"){return !query||n.label.toLowerCase().includes(query)||tools.some(t=>t[1]===n.label&&(t[0]+" "+t[2]).toLowerCase().includes(query))}if(n.type==="tool"){if(query)return (n.label+" "+n.tool[2]+" "+n.tool[1]).toLowerCase().includes(query);return expandedCategory===n.tool[1]}return false}
+ document.getElementById("graphStats").textContent=tools.length+" инструментов · "+graphCats.length+" категорий";
+ function resize(){const rect=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);fit();draw()}
+ function fit(){const maxX=Math.max(...nodes.map(n=>Math.abs(n.x))),maxY=Math.max(...nodes.map(n=>Math.abs(n.y)));scale=Math.min((width-90)/(maxX*2+120),(height-90)/(maxY*2+120),1.15);scale=Math.max(.22,scale);offset={x:0,y:0}}
  function screen(n){return{x:width/2+offset.x+n.x*scale,y:height/2+offset.y+n.y*scale}}
- function draw(){if(!width||!height)return;ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(width/2+offset.x,height/2+offset.y);ctx.scale(scale,scale);
-  edges.forEach(e=>{if(!visible(e.a)||!visible(e.b))return;ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);ctx.strokeStyle=e.a.type==="root"?"#777":"#444";ctx.globalAlpha=.72;ctx.lineWidth=1/scale;ctx.stroke()});ctx.globalAlpha=1;
-  nodes.forEach(n=>{if(!visible(n))return;const isHover=hover===n,isActive=active===n;ctx.beginPath();ctx.arc(n.x,n.y,n.r+(isHover?3:0),0,Math.PI*2);ctx.fillStyle=n.type==="root"?"#fff":n.type==="category"?"#aaa":"#555";ctx.fill();if(isActive||isHover){ctx.strokeStyle="#fff";ctx.lineWidth=2/scale;ctx.stroke()}if(n.type!=="tool"||isHover||isActive||expandedCategory===n.tool[1]||query){ctx.font=(n.type==="root"?"bold 13px":"bold 11px")+" system-ui";ctx.textAlign="center";ctx.fillStyle=n.type==="root"?"#fff":"#ddd";ctx.fillText(n.type==="category"?n.label+" · "+n.toolCount:n.label,n.x,n.y-n.r-8)}});ctx.restore()}
- function pick(x,y){for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(!visible(n))continue;const p=screen(n);if(Math.hypot(p.x-x,p.y-y)<(n.r+7)*scale)return n}return null}
- function select(n){active=n;if(!n){selected.textContent="Выбери узел на графе";description.textContent="Выбери категорию, чтобы увидеть входящие в неё сайты.";open.hidden=true;selected.onclick=null;draw();return}selected.textContent=n.label;
-  if(n.type==="root"){expandedCategory=null;description.textContent=tools.length+" инструментов в "+graphCats.length+" категориях. Выбери категорию — её сайты появятся на графе.";open.hidden=true;selected.onclick=null}
-  else if(n.type==="category"){expandedCategory=n.label;description.textContent=n.toolCount+" инструментов в категории «"+n.label+"». Выбери узел сайта, чтобы открыть его.";open.hidden=true;selected.onclick=null}
-  else{description.textContent=n.tool[2]+" · "+n.tool[4]+" · "+n.tool[5];open.href=n.tool[3];open.hidden=false;selected.onclick=null}draw()}
- canvas.addEventListener("pointerdown",e=>{const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,n=pick(x,y);if(n){drag={node:n,lastX:x,lastY:y,moved:false};canvas.setPointerCapture(e.pointerId)}else drag={pan:true,lastX:x,lastY:y,moved:false}});
- canvas.addEventListener("pointermove",e=>{const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(drag){const dx=x-drag.lastX,dy=y-drag.lastY;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.node){drag.node.x+=dx/scale;drag.node.y+=dy/scale}else{offset.x+=dx;offset.y+=dy}drag.lastX=x;drag.lastY=y;draw()}else{const n=pick(x,y);if(n!==hover){hover=n;canvas.style.cursor=n?"pointer":"grab";draw()}}});
- canvas.addEventListener("pointerup",()=>{if(drag&&!drag.moved&&drag.node)select(drag.node);else if(drag&&!drag.moved&&!drag.node)select(null);drag=null});canvas.addEventListener("pointercancel",()=>drag=null);
- canvas.addEventListener("wheel",e=>{e.preventDefault();scale=Math.max(.35,Math.min(2.5,scale*(e.deltaY<0?1.12:.89)));draw()},{passive:false});
- search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();draw()});
- document.getElementById("graphFit").onclick=()=>{scale=1;offset={x:0,y:0};draw()};document.getElementById("graphZoomIn").onclick=()=>{scale=Math.min(2.5,scale*1.2);draw()};document.getElementById("graphZoomOut").onclick=()=>{scale=Math.max(.35,scale/1.2);draw()};
+ function matches(n){if(!query)return true;return n.type==="root"||n.type==="category"?n.type==="root"||n.label.toLowerCase().includes(query)||tools.some(t=>t[1]===n.label&&(t[0]+" "+t[2]).toLowerCase().includes(query)):(n.label+" "+n.tool[2]+" "+n.tool[1]).toLowerCase().includes(query)}
+ function draw(){
+  if(!width||!height)return;ctx.clearRect(0,0,width,height);
+  const step=24;ctx.fillStyle="rgba(210,210,210,.16)";
+  for(let x=(width/2+offset.x)%step;x<width;x+=step)for(let y=(height/2+offset.y)%step;y<height;y+=step){ctx.beginPath();ctx.arc(x,y,.8,0,Math.PI*2);ctx.fill()}
+  ctx.save();ctx.translate(width/2+offset.x,height/2+offset.y);ctx.scale(scale,scale);
+  edges.forEach(e=>{
+   const hit=matches(e.a)||matches(e.b),isRoot=e.a.type==="root";
+   ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);
+   ctx.strokeStyle=hit?(isRoot?"rgba(210,210,210,.25)":"rgba(170,170,170,.20)"):"rgba(120,120,120,.035)";
+   ctx.lineWidth=(isRoot?1.15:.8)/scale;ctx.stroke();
+  });
+  nodes.forEach(n=>{
+   const hit=matches(n),isActive=active===n,isHover=hover===n,dim=query&&!hit;
+   if(n.type==="tool"&& !isActive&&!isHover&&!query)return;
+   const radius=n.r+(isActive?3:isHover?2:0);
+   ctx.beginPath();ctx.arc(n.x,n.y,radius,0,Math.PI*2);
+   ctx.fillStyle=n.type==="root"?"#f5f5f5":n.type==="category"?"#c9c9c9":dim?"#303030":isActive||isHover?"#fff":"#929292";
+   if(isActive||isHover){ctx.shadowColor="#fff";ctx.shadowBlur=15}
+   ctx.fill();ctx.shadowBlur=0;
+   if(n.type==="root"||n.type==="category"||isActive||isHover||(query&&hit)){
+    ctx.font=(n.type==="root"?"700 13px":"600 11px")+" system-ui";
+    ctx.textAlign="center";ctx.fillStyle=dim?"#444":n.type==="root"?"#fff":"#d7d7d7";
+    ctx.fillText(n.type==="category"?n.label+" · "+n.toolCount:n.label,n.x,n.y-radius-8);
+   }
+  });
+  ctx.restore();
+ }
+ function pick(x,y){for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];const p=screen(n);if(Math.hypot(p.x-x,p.y-y)<Math.max(9,n.r*scale+5))return n}return null}
+ function select(n){
+  active=n;
+  if(!n){selected.textContent="Выбери узел на графе";description.textContent="Все категории и инструменты показаны сразу. Перетаскивай узлы, приближай колесом мыши и ищи через строку выше.";open.hidden=true;draw();return}
+  selected.textContent=n.label;
+  if(n.type==="root"){description.textContent=tools.length+" инструментов · "+graphCats.length+" категорий. Это центральный узел ECLIPSE OSINT.";open.hidden=true}
+  else if(n.type==="category"){description.textContent=n.toolCount+" инструментов в категории «"+n.label+"». Узлы этой категории соединены с ней линиями.";open.hidden=true}
+  else{description.textContent=n.tool[2]+" · "+n.tool[4]+" · "+n.tool[5];open.href=n.tool[3];open.hidden=false}
+  draw();
+ }
+ canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,n=pick(x,y);drag={node:n,lastX:x,lastY:y,moved:false};canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(drag){const dx=x-drag.lastX,dy=y-drag.lastY;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;if(drag.node){drag.node.x+=dx/scale;drag.node.y+=dy/scale}else{offset.x+=dx;offset.y+=dy}drag.lastX=x;drag.lastY=y;draw()}else{const n=pick(x,y);if(n!==hover){hover=n;canvas.style.cursor=n?"pointer":"grab";draw()}}});
+ canvas.addEventListener("pointerup",()=>{if(drag&&!drag.moved)select(drag.node);drag=null});canvas.addEventListener("pointercancel",()=>drag=null);
+ canvas.addEventListener("wheel",e=>{e.preventDefault();const oldScale=scale;scale=Math.max(.18,Math.min(2.8,scale*(e.deltaY<0?1.12:.89)));const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left-width/2-offset.x,my=e.clientY-r.top-height/2-offset.y;offset.x-=mx*(scale/oldScale-1);offset.y-=my*(scale/oldScale-1);draw()},{passive:false});
+ search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();const found=nodes.find(n=>n.type==="tool"&&matches(n));if(query&&found){offset.x=-found.x*scale;offset.y=-found.y*scale}draw()});
+ document.getElementById("graphFit").onclick=()=>{fit();draw()};document.getElementById("graphZoomIn").onclick=()=>{scale=Math.min(2.8,scale*1.2);draw()};document.getElementById("graphZoomOut").onclick=()=>{scale=Math.max(.18,scale/1.2);draw()};
  window.addEventListener("resize",resize);resize();
-})();
+})();;
 </script></body></html>
