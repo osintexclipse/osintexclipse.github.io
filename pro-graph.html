@@ -15,7 +15,7 @@
 <script>
 (()=>{const canvas=document.getElementById('graph'),ctx=canvas.getContext('2d'),queryInput=document.getElementById('query'),status=document.getElementById('status'),stats=document.getElementById('stats'),sourcesEl=document.getElementById('sources');let nodes=[],edges=[],scale=1,offset={x:0,y:0},drag=null,hover=null,W=0,H=0,dpr=1;
 const sourceDefs=[{name:'GitHub',desc:'Публичные репозитории и точный профиль',url:q=>'https://github.com/search?q='+encodeURIComponent(q)},{name:'Wikidata',desc:'Открытая база знаний',url:q=>'https://www.wikidata.org/w/index.php?search='+encodeURIComponent(q)},{name:'OpenAlex',desc:'Открытые научные публикации',url:q=>'https://openalex.org/works?search='+encodeURIComponent(q)},{name:'Crossref',desc:'Научные публикации и DOI',url:q=>'https://search.crossref.org/?q='+encodeURIComponent(q)}];
-function isPersonalIdentifier(q){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(q)||/^\\+?[\\d() .-]{7,}$/.test(q)}
+function isPersonalIdentifier(q){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q)||/^\+?[\d() .-]{7,}$/.test(q)}
 async function fetchPublicResults(q){
  const out=[];
  const jobs=[
