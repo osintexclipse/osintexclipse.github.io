@@ -5,7 +5,7 @@
 <div class="results-head"><div><h2>Граф инструментов</h2><span class="muted">Исследуй связи между категориями и сервисами</span></div><span class="muted" id="graphStats">69 инструментов</span></div>
 <div class="graph-shell"><div class="graph-toolbar"><input class="graph-search" id="graphSearch" placeholder="Найти инструмент или категорию…"><div class="graph-actions"><button id="graphFit">По центру</button><button id="graphZoomOut">−</button><button id="graphZoomIn">+</button></div></div>
 <canvas id="toolGraph" aria-label="Интерактивный граф категорий и инструментов"></canvas>
-<div class="graph-detail"><div><strong id="graphSelected">Выбери узел на графе</strong><small id="graphDescription">Категории соединены с входящими в них инструментами. Перетаскивай граф и приближай колесом мыши.</small></div><a class="graph-open" id="graphOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть инструмент ↗</a></div>
+<div class="graph-detail"><div><strong id="graphSelected">Выбери узел на графе</strong><small id="graphDescription">Сначала выбери категорию вокруг ECLIPSE OSINT — на графе появятся сайты из неё. Перетаскивай узлы и приближай колесом мыши.</small></div><a class="graph-open" id="graphOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть инструмент ↗</a></div>
 <div class="graph-bottom"><div class="graph-legend"><span><i class="graph-dot"></i> Инструмент</span><span><i class="graph-dot" style="width:11px;height:11px"></i> Категория</span><span><i class="graph-dot" style="width:15px;height:15px"></i> Eclipse OSINT</span></div><span>Выбери категорию, чтобы открыть её в каталоге</span></div></div></section><footer>ECLIPSE OSINT · <a href="index.html" style="color:#ddd">Вернуться в каталог</a></footer></main>
 <script>const tools = [
 ["Google","Поисковые системы","Универсальный поиск по открытым веб-страницам и публичным источникам.","https://www.google.com/","Бесплатно","В браузере"],
@@ -38,8 +38,7 @@
 ["CyberChef","Код и анализ","Набор браузерных операций для декодирования и преобразования данных.","https://gchq.github.io/CyberChef/","Open source","В браузере"],
 ["Gephi","Код и анализ","Open-source программа для визуализации сетей и графов.","https://gephi.org/","Open source","Приложение"],
 ["Maltego","Графы связей","Платформа визуального анализа связей; бесплатный доступ ограничен условиями тарифа.","https://www.maltego.com/","Freemium","Приложение"],
-["Shodan","Домены и DNS","Поисковая система по публично индексируемым интернет-устройствам; используй только для разрешённых задач.","https://www.shodan.io/","Freemium","В браузере"]
-
+["Shodan","Домены и DNS","Поисковая система по публично индексируемым интернет-устройствам; используй только для разрешённых задач.","https://www.shodan.io/","Freemium","В браузере"],
 ["InVID-WeVerify","Фото и видео","Проверка видео и изображений: ключевые кадры, обратный поиск и инструменты верификации.","https://www.invid-project.eu/","Бесплатно","Расширение"],
 ["Forensically","Фото и видео","Набор инструментов для визуальной проверки изображений и поиска возможных следов редактирования.","https://29a.ch/photo-forensics/","Бесплатно","В браузере"],
 ["Mapillary","Карты и геоданные","Краудсорсинговые панорамы улиц с фильтрами по месту и дате съёмки.","https://www.mapillary.com/","Бесплатно","В браузере"],
@@ -86,7 +85,7 @@
  const ctx=canvas.getContext("2d"),search=document.getElementById("graphSearch");
  const selected=document.getElementById("graphSelected"),description=document.getElementById("graphDescription"),open=document.getElementById("graphOpen");
  const graphCats=[...new Set(tools.map(t=>t[1]))],nodes=[],edges=[];
- let width=0,height=0,dpr=1,scale=1,offset={x:0,y:0},drag=null,hover=null,active=null,query="";
+ let width=0,height=0,dpr=1,scale=1,offset={x:0,y:0},drag=null,hover=null,active=null,query="",expandedCategory=null;
  const root={id:"root",type:"root",label:"ECLIPSE OSINT",x:0,y:0,r:23};nodes.push(root);
  graphCats.forEach((name,i)=>{
   const angle=(Math.PI*2*i/graphCats.length)-Math.PI/2,cat={id:"cat:"+name,type:"category",label:name,x:Math.cos(angle)*205,y:Math.sin(angle)*205,r:13,toolCount:tools.filter(t=>t[1]===name).length};
@@ -96,13 +95,13 @@
  });
  document.getElementById("graphStats").textContent=tools.length+" инструментов · "+graphCats.length+" категорий";
  function resize(){const rect=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
- function visible(n){if(!query)return true;if(n.type==="root")return true;if(n.label.toLowerCase().includes(query))return true;if(n.type==="tool"&&n.tool[2].toLowerCase().includes(query))return true;if(n.type==="category"&&tools.some(t=>t[1]===n.label&&(t[0]+" "+t[2]).toLowerCase().includes(query)))return true;return false}
+ function visible(n){if(n.type==="root")return true;if(n.type==="category"){return !query||n.label.toLowerCase().includes(query)||tools.some(t=>t[1]===n.label&&(t[0]+" "+t[2]).toLowerCase().includes(query))}if(n.type==="tool"){if(query)return (n.label+" "+n.tool[2]+" "+n.tool[1]).toLowerCase().includes(query);return expandedCategory===n.tool[1]}return false}
  function screen(n){return{x:width/2+offset.x+n.x*scale,y:height/2+offset.y+n.y*scale}}
  function draw(){if(!width||!height)return;ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(width/2+offset.x,height/2+offset.y);ctx.scale(scale,scale);
   edges.forEach(e=>{if(!visible(e.a)||!visible(e.b))return;ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);ctx.strokeStyle=e.a.type==="root"?"#777":"#444";ctx.globalAlpha=.72;ctx.lineWidth=1/scale;ctx.stroke()});ctx.globalAlpha=1;
-  nodes.forEach(n=>{if(!visible(n))return;const isHover=hover===n,isActive=active===n;ctx.beginPath();ctx.arc(n.x,n.y,n.r+(isHover?3:0),0,Math.PI*2);ctx.fillStyle=n.type==="root"?"#fff":n.type==="category"?"#aaa":"#555";ctx.fill();if(isActive||isHover){ctx.strokeStyle="#fff";ctx.lineWidth=2/scale;ctx.stroke()}if(n.type!=="tool"||isHover||isActive){ctx.font=(n.type==="root"?"bold 13px":"bold 11px")+" system-ui";ctx.textAlign="center";ctx.fillStyle=n.type==="root"?"#fff":"#ddd";ctx.fillText(n.label,n.x,n.y-n.r-8)}});ctx.restore()}
+  nodes.forEach(n=>{if(!visible(n))return;const isHover=hover===n,isActive=active===n;ctx.beginPath();ctx.arc(n.x,n.y,n.r+(isHover?3:0),0,Math.PI*2);ctx.fillStyle=n.type==="root"?"#fff":n.type==="category"?"#aaa":"#555";ctx.fill();if(isActive||isHover){ctx.strokeStyle="#fff";ctx.lineWidth=2/scale;ctx.stroke()}if(n.type!=="tool"||isHover||isActive||expandedCategory===n.tool[1]||query){ctx.font=(n.type==="root"?"bold 13px":"bold 11px")+" system-ui";ctx.textAlign="center";ctx.fillStyle=n.type==="root"?"#fff":"#ddd";ctx.fillText(n.label,n.x,n.y-n.r-8)}});ctx.restore()}
  function pick(x,y){for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(!visible(n))continue;const p=screen(n);if(Math.hypot(p.x-x,p.y-y)<(n.r+7)*scale)return n}return null}
- function select(n){active=n;if(!n){selected.textContent="Выбери узел на графе";description.textContent="Категории соединены с входящими в них инструментами.";open.hidden=true;selected.onclick=null;draw();return}selected.textContent=n.label;
+ function select(n){active=n;if(!n){selected.textContent="Выбери узел на графе";description.textContent="Выбери категорию, чтобы увидеть входящие в неё сайты.";open.hidden=true;selected.onclick=null;draw();return}selected.textContent=n.label;
   if(n.type==="root"){description.textContent=tools.length+" инструментов в "+graphCats.length+" категориях.";open.hidden=true;selected.onclick=null}
   else if(n.type==="category"){description.textContent=n.toolCount+" инструментов в категории. Нажми на название, чтобы перейти к ней в каталоге.";open.hidden=true;selected.onclick=()=>{const btn=[...document.querySelectorAll("#categories .cat")].find(b=>b.textContent.includes(n.label));if(btn)btn.click();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}}
   else{description.textContent=n.tool[2]+" · "+n.tool[4]+" · "+n.tool[5];open.href=n.tool[3];open.hidden=false;selected.onclick=null}draw()}
