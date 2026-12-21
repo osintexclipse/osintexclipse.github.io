@@ -216,7 +216,6 @@
   });
   nodes.forEach(n=>{
    const hit=matches(n),isActive=active===n,isHover=hover===n,dim=query&&!hit;
-   if(n.type==="tool"&& !isActive&&!isHover&&!query)return;
    const radius=n.r+(isActive?3:isHover?2:0);
    ctx.beginPath();ctx.arc(n.x,n.y,radius,0,Math.PI*2);
    ctx.fillStyle=n.type==="root"?"#f5f5f5":n.type==="category"?"#c9c9c9":dim?"#303030":isActive||isHover?"#fff":"#929292";
