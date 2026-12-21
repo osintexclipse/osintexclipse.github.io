@@ -222,7 +222,8 @@ const tools = [
 ];
 const cats=[...new Set(tools.map(t=>t[1]))];
 let category="Все", filter="all", onlyFav=false, query="";
-let favs=JSON.parse(localStorage.getItem("eclipse-favs")||"[]");
+let favs=[];
+try{const savedFavs=JSON.parse(localStorage.getItem("eclipse-favs")||"[]");if(Array.isArray(savedFavs))favs=savedFavs;}catch(e){favs=[];}
 const $=s=>document.querySelector(s);
 function renderCats(){
  const el=$("#categories"); el.innerHTML="";
@@ -242,7 +243,7 @@ function render(){
   const card=document.createElement("article");card.className="card";
   const safe=t[3].replace(/"/g,"&quot;");
   card.innerHTML=`<div class="cardtop"><div><div class="toolname">${t[0]}</div><div class="toolcat">${t[1]}</div></div><button class="fav ${favs.includes(t[0])?"on":""}" aria-label="Добавить в избранное" title="Избранное">${favs.includes(t[0])?"★":"☆"}</button></div><p class="desc">${t[2]}</p><div class="cardfoot"><div class="tags"><span class="tag">${t[4]}</span><span class="tag">${t[5]}</span></div><a class="visit" href="${safe}" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div>`;
-  card.querySelector(".fav").onclick=()=>{favs=favs.includes(t[0])?favs.filter(x=>x!==t[0]):[...favs,t[0]];localStorage.setItem("eclipse-favs",JSON.stringify(favs));render()};
+  card.querySelector(".fav").onclick=()=>{favs=favs.includes(t[0])?favs.filter(x=>x!==t[0]):[...favs,t[0]];try{localStorage.setItem("eclipse-favs",JSON.stringify(favs))}catch(e){}render()};
   $("#cards").append(card);
  });
 }
